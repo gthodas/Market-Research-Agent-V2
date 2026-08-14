@@ -1,0 +1,10 @@
+# Python cache files
+__pycache__/
+*.pyc
+
+# PyInstaller generated folders
+build/
+dist/
+
+# Development utilities
+convert_icon.py
