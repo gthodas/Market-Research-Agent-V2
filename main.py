@@ -1,12 +1,22 @@
+"""Entry point for the Market Research Agent application."""
+
 import os
 
-from Source.App_Runner import run_application
+from source.app_runner import run_application
 
 
-def main():
+def main() -> None:
+    """Initialize application paths and start the Market Research Agent."""
+
+    local_app_data = os.getenv("LOCALAPPDATA")
+
+    if local_app_data is None:
+        raise RuntimeError(
+            "LOCALAPPDATA environment variable is not available."
+        )
 
     data_folder = os.path.join(
-        os.environ["LOCALAPPDATA"],
+        local_app_data,
         "MarketResearchAgent"
     )
 
